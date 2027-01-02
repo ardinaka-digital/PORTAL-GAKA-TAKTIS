@@ -78,7 +78,8 @@
       box-shadow:
         0 18px 40px -12px rgba(20, 184, 166, 0.5),
         0 0 0 6px rgba(255, 255, 255, 0.08);
-      animation: floatLogo 2.4s ease-in-out infinite;
+      will-change: transform;
+      animation: floatLogo 2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
     }
     .logo-wrap svg {
       width: 48px;
@@ -121,16 +122,16 @@
       height: 100%;
       border-radius: 999px;
       background: linear-gradient(90deg, #0ea5e9, #14b8a6, #38bdf8);
-      animation: waterSlide 1.35s ease-in-out infinite;
+      will-change: transform;
+      animation: waterSlide 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
     }
     @keyframes floatLogo {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -7px, 0); }
     }
     @keyframes waterSlide {
-      0% { transform: translateX(-110%); }
-      50% { transform: translateX(65%); }
-      100% { transform: translateX(240%); }
+      0% { transform: translate3d(-115%, 0, 0); }
+      100% { transform: translate3d(245%, 0, 0); }
     }
   </style>
 </head>
@@ -166,10 +167,17 @@
       const page = (params.get('page') || '').toLowerCase();
       const isRecruitment = page === 'recruitment' || page === 'karir' || page === 'lamar';
 
-      // Sesuaikan tampilan splash & judul tab berjalan
-      const baseTitle = isRecruitment
-        ? 'Open Recruitment — GaKa Taktis   •   Lamar Online Tanpa Login   •   '
-        : 'GaKa Taktis — Gerbang Administrasi Kantor • Tenaga Alih Daya • Akuntansi PSAK   •   ';
+      // Sesuaikan tampilan splash & pergantian judul tab yang bersih (tidak patah-patah)
+      const titles = isRecruitment
+        ? [
+            'Open Recruitment — GaKa Taktis',
+            'Lamar Online Tanpa Login — GaKa Taktis'
+          ]
+        : [
+            'GaKa Taktis — Enterprise Portal',
+            'GaKa Taktis • Presensi GPS & HC',
+            'GaKa Taktis • Akuntansi PSAK'
+          ];
 
       if (isRecruitment) {
         document.getElementById('splash-badge').textContent = 'Open Recruitment';
@@ -177,13 +185,13 @@
         document.getElementById('splash-sub').textContent = 'Membuka formulir resmi tanpa login akun Google...';
       }
 
-      // Animasi judul tab berjalan halus
-      let titlePos = 0;
-      document.title = baseTitle;
+      let tIdx = 0;
+      document.title = titles[0];
       setInterval(function () {
-        titlePos = (titlePos + 1) % baseTitle.length;
-        document.title = baseTitle.slice(titlePos) + baseTitle.slice(0, titlePos);
-      }, 280);
+        if (document.hidden) return;
+        tIdx = (tIdx + 1) % titles.length;
+        document.title = titles[tIdx];
+      }, 2800);
 
       // Muat iframe & sembunyikan splash saat siap (dengan batas aman 8 detik)
       const frame = document.getElementById('app-frame');
