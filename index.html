@@ -2,8 +2,15 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>GaKa Taktis — Sistem Manajemen Tenaga Alih Daya</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>GaKa Taktis — Gerbang Administrasi Kantor ; Tenaga Alih Daya ; Akuntansi PSAK</title>
+  <meta name="description" content="GaKa Taktis: Gerbang Administrasi Kantor, Tenaga Alih Daya, Presensi GPS, Human Capital & Akuntansi PSAK." />
+  <meta name="theme-color" content="#0f172a" />
+
+  <!-- Favicon Logo Inline (Persis tema ikon gedung-perisai halaman login GaKa Taktis) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f766e'/%3E%3Cstop offset='100%25' stop-color='%231d4ed8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 14L17 20v12c0 10 6.4 17.6 15 20 8.6-2.4 15-10 15-20V20L32 14z' fill='none' stroke='%23ffffff' stroke-width='3.2' stroke-linejoin='round'/%3E%3Cpath d='M25 36v-9h14v9M29 36v-5h6v5M24 27h16' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f766e'/%3E%3Cstop offset='100%25' stop-color='%231d4ed8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 14L17 20v12c0 10 6.4 17.6 15 20 8.6-2.4 15-10 15-20V20L32 14z' fill='none' stroke='%23ffffff' stroke-width='3.2' stroke-linejoin='round'/%3E%3Cpath d='M25 36v-9h14v9M29 36v-5h6v5M24 27h16' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
   <style>
     * {
       margin: 0;
@@ -15,6 +22,7 @@
       height: 100%;
       overflow: hidden;
       background-color: #0f172a;
+      font-family: system-ui, -apple-system, sans-serif;
     }
     iframe {
       display: block;
@@ -26,9 +34,23 @@
 </head>
 <body>
   <iframe
-    src="https://script.google.com/macros/s/AKfycby6VIv6g0bDonAWCkpHBF-MaSGOXNgTx6UCviewvbX4cOFuDs0NYHnBqoCwOaaJMXSz/exec"
+    id="app-frame"
+    src="about:blank"
     allow="geolocation *; camera *; microphone *; clipboard-read *; clipboard-write *"
     allowfullscreen>
   </iframe>
+
+  <script>
+    const GAS_EXEC_URL = 'https://script.google.com/macros/s/AKfycby6VIv6g0bDonAWCkpHBF-MaSGOXNgTx6UCviewvbX4cOFuDs0NYHnBqoCwOaaJMXSz/exec';
+    const qs = window.location.search || '';
+    const params = new URLSearchParams(qs);
+    const page = (params.get('page') || '').toLowerCase();
+
+    if (page === 'recruitment' || page === 'karir' || page === 'lamar') {
+      document.title = 'Open Recruitment — GaKa Taktis';
+    }
+
+    document.getElementById('app-frame').src = GAS_EXEC_URL + qs;
+  </script>
 </body>
 </html>
