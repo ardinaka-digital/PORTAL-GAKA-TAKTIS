@@ -2,17 +2,22 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>GaKa Taktis — Gerbang Administrasi Kantor ; Tenaga Alih Daya ; Akuntansi PSAK</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>GaKa Taktis — Gerbang Administrasi Kantor • Tenaga Alih Daya • Akuntansi PSAK</title>
   <meta name="description" content="GaKa Taktis: Gerbang Administrasi Kantor, Tenaga Alih Daya, Presensi GPS, Human Capital & Akuntansi PSAK." />
   <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="GaKa Taktis" />
 
-  <!-- Favicon Logo Inline (Persis tema ikon gedung-perisai halaman login GaKa Taktis) -->
+  <!-- Favicon & Home Screen Logo (Persis ikon gedung-perisai halaman login GaKa Taktis) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f766e'/%3E%3Cstop offset='100%25' stop-color='%231d4ed8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 14L17 20v12c0 10 6.4 17.6 15 20 8.6-2.4 15-10 15-20V20L32 14z' fill='none' stroke='%23ffffff' stroke-width='3.2' stroke-linejoin='round'/%3E%3Cpath d='M25 36v-9h14v9M29 36v-5h6v5M24 27h16' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f766e'/%3E%3Cstop offset='100%25' stop-color='%231d4ed8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 14L17 20v12c0 10 6.4 17.6 15 20 8.6-2.4 15-10 15-20V20L32 14z' fill='none' stroke='%23ffffff' stroke-width='3.2' stroke-linejoin='round'/%3E%3Cpath d='M25 36v-9h14v9M29 36v-5h6v5M24 27h16' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f766e'/%3E%3Cstop offset='100%25' stop-color='%231d4ed8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 14L17 20v12c0 10 6.4 17.6 15 20 8.6-2.4 15-10 15-20V20L32 14z' fill='none' stroke='%23ffffff' stroke-width='3.2' stroke-linejoin='round'/%3E%3Cpath d='M25 36v-9h14v9M29 36v-5h6v5M24 27h16' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22GaKa%20Taktis%22%2C%22short_name%22%3A%22GaKa%20Taktis%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%7D" />
 
   <style>
-    * {
+    *, *::before, *::after {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
@@ -20,37 +25,183 @@
     html, body {
       width: 100%;
       height: 100%;
+      height: 100dvh;
       overflow: hidden;
-      background-color: #0f172a;
-      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
-    iframe {
+    #app-frame {
+      position: fixed;
+      inset: 0;
       display: block;
       width: 100%;
       height: 100%;
-      border: none;
+      height: 100dvh;
+      border: 0;
+      outline: 0;
+      background: #0f172a;
+    }
+
+    /* Splash Loading Halus (Hilang Otomatis Begitu Aplikasi Siap) */
+    #splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 24px;
+      text-align: center;
+      color: #f8fafc;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(15, 118, 110, 0.35), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(29, 78, 216, 0.35), transparent 48%),
+        linear-gradient(145deg, #020617 0%, #0f172a 55%, #111827 100%);
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #splash.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .logo-wrap {
+      width: 82px;
+      height: 82px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #0f766e, #1d4ed8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 18px 40px -12px rgba(20, 184, 166, 0.5),
+        0 0 0 6px rgba(255, 255, 255, 0.08);
+      animation: floatLogo 2.4s ease-in-out infinite;
+    }
+    .logo-wrap svg {
+      width: 48px;
+      height: 48px;
+    }
+    .splash-badge {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #5eead4;
+      background: rgba(20, 184, 166, 0.14);
+      border: 1px solid rgba(94, 234, 212, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .splash-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+    .splash-sub {
+      font-size: 13px;
+      color: #94a3b8;
+      max-width: 340px;
+      line-height: 1.5;
+    }
+    .water-bar {
+      width: 220px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.4);
+    }
+    .water-bar > span {
+      display: block;
+      width: 45%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0ea5e9, #14b8a6, #38bdf8);
+      animation: waterSlide 1.35s ease-in-out infinite;
+    }
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes waterSlide {
+      0% { transform: translateX(-110%); }
+      50% { transform: translateX(65%); }
+      100% { transform: translateX(240%); }
     }
   </style>
 </head>
 <body>
+  <!-- Layar Splash Loading Elegan (Tanpa Garis Putih / Layar Kosong) -->
+  <div id="splash" aria-live="polite">
+    <div class="logo-wrap">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+        <path d="M32 10L13 18v15c0 12.6 8.1 22.1 19 25 10.9-2.9 19-12.4 19-25V18L32 10z" stroke="#ffffff" stroke-width="3.6" stroke-linejoin="round"/>
+        <path d="M23 39V27h18v12M28 39v-7h8v7M21.5 27h21" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <span class="splash-badge" id="splash-badge">Enterprise Portal</span>
+    <div class="splash-title" id="splash-title">GaKa Taktis</div>
+    <div class="splash-sub" id="splash-sub">Menyiapkan ruang kerja terintegrasi Anda...</div>
+    <div class="water-bar"><span></span></div>
+  </div>
+
+  <!-- Frame Utama Aplikasi (Full Layar Tanpa Border) -->
   <iframe
     id="app-frame"
     src="about:blank"
+    title="GaKa Taktis Portal"
     allow="geolocation *; camera *; microphone *; clipboard-read *; clipboard-write *"
     allowfullscreen>
   </iframe>
 
   <script>
-    const GAS_EXEC_URL = 'https://script.google.com/macros/s/AKfycby6VIv6g0bDonAWCkpHBF-MaSGOXNgTx6UCviewvbX4cOFuDs0NYHnBqoCwOaaJMXSz/exec';
-    const qs = window.location.search || '';
-    const params = new URLSearchParams(qs);
-    const page = (params.get('page') || '').toLowerCase();
+    (function () {
+      const GAS_EXEC_URL = 'https://script.google.com/macros/s/AKfycby6VIv6g0bDonAWCkpHBF-MaSGOXNgTx6UCviewvbX4cOFuDs0NYHnBqoCwOaaJMXSz/exec';
+      const qs = window.location.search || '';
+      const params = new URLSearchParams(qs);
+      const page = (params.get('page') || '').toLowerCase();
+      const isRecruitment = page === 'recruitment' || page === 'karir' || page === 'lamar';
 
-    if (page === 'recruitment' || page === 'karir' || page === 'lamar') {
-      document.title = 'Open Recruitment — GaKa Taktis';
-    }
+      // Sesuaikan tampilan splash & judul tab berjalan
+      const baseTitle = isRecruitment
+        ? 'Open Recruitment — GaKa Taktis   •   Lamar Online Tanpa Login   •   '
+        : 'GaKa Taktis — Gerbang Administrasi Kantor • Tenaga Alih Daya • Akuntansi PSAK   •   ';
 
-    document.getElementById('app-frame').src = GAS_EXEC_URL + qs;
+      if (isRecruitment) {
+        document.getElementById('splash-badge').textContent = 'Open Recruitment';
+        document.getElementById('splash-title').textContent = 'Portal Lamaran Online';
+        document.getElementById('splash-sub').textContent = 'Membuka formulir resmi tanpa login akun Google...';
+      }
+
+      // Animasi judul tab berjalan halus
+      let titlePos = 0;
+      document.title = baseTitle;
+      setInterval(function () {
+        titlePos = (titlePos + 1) % baseTitle.length;
+        document.title = baseTitle.slice(titlePos) + baseTitle.slice(0, titlePos);
+      }, 280);
+
+      // Muat iframe & sembunyikan splash saat siap (dengan batas aman 8 detik)
+      const frame = document.getElementById('app-frame');
+      const splash = document.getElementById('splash');
+      let hidden = false;
+      function hideSplash() {
+        if (hidden) return;
+        hidden = true;
+        splash.classList.add('hide');
+      }
+
+      frame.addEventListener('load', function () {
+        setTimeout(hideSplash, 260);
+      });
+      setTimeout(hideSplash, 8000);
+
+      frame.src = GAS_EXEC_URL + qs;
+    })();
   </script>
 </body>
 </html>
